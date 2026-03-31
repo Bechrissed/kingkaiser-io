@@ -1,194 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>King Kaiser</title>
-  <meta name="description" content="King Kaiser - Rule the Wild">
-  <meta property="og:title" content="King Kaiser">
-  <meta property="og:description" content="Rule the Wild">
-  <meta property="og:image" content="/assets/hero.jpeg">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kingkaiser.io">
-  <link rel="icon" type="image/jpeg" href="/assets/hero.jpeg">
-  <style>
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>King Kaiser</title>
+    <meta name="description" content="King Kaiser - Rule the Wild" />
+    <meta property="og:title" content="King Kaiser" />
+    <meta property="og:description" content="Rule the Wild" />
+    <meta property="og:image" content="/assets/hero.jpeg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kingkaiser.io" />
+    <link rel="icon" type="image/jpeg" href="/assets/hero.jpeg" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-    html, body {
-      height: 100%;
-      overflow: hidden;
-    }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
 
-    body {
-      background: #0a0a06;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+      body {
+        background: #0a0a06;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
-    .scene {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
+      .scene {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
 
-    /* Ambient glow behind the image */
-    .scene::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 80%;
-      height: 70%;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(45, 30, 15, 0.6) 0%,
-        rgba(20, 15, 8, 0.3) 40%,
-        transparent 70%
-      );
-      filter: blur(60px);
-      z-index: 0;
-    }
-
-    .hero-image {
-      position: relative;
-      z-index: 1;
-      width: 90vw;
-      max-width: 1600px;
-      height: auto;
-      display: block;
-      /* Feathered edges blending into the dark background */
-      mask-image:
-        radial-gradient(
-          ellipse 52% 55% at center,
-          black 60%,
-          transparent 100%
+      /* Ambient glow behind the image */
+      .scene::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80%;
+        height: 70%;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(45, 30, 15, 0.6) 0%,
+          rgba(20, 15, 8, 0.3) 40%,
+          transparent 70%
         );
-      -webkit-mask-image:
-        radial-gradient(
-          ellipse 52% 55% at center,
-          black 60%,
-          transparent 100%
-        );
-      animation: fadeIn 1.2s ease-out;
-    }
-
-    /* Subtle vignette overlay */
-    .vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: radial-gradient(
-        ellipse at center,
-        transparent 50%,
-        rgba(5, 5, 3, 0.4) 100%
-      );
-    }
-
-    /* Atmospheric particles */
-    .particles {
-      position: fixed;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .particle {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      background: rgba(220, 180, 120, 0.3);
-      border-radius: 50%;
-      animation: drift linear infinite;
-    }
-
-    @keyframes drift {
-      0% {
-        transform: translateY(100vh) translateX(0);
-        opacity: 0;
+        filter: blur(60px);
+        z-index: 0;
       }
-      10% {
-        opacity: 1;
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-10vh) translateX(40px);
-        opacity: 0;
-      }
-    }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(1.02); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    /* Mobile adjustments */
-    @media (max-width: 768px) {
       .hero-image {
-        width: 98vw;
-        mask-image:
-          radial-gradient(
-            ellipse 54% 52% at center,
-            black 55%,
-            transparent 100%
-          );
-        -webkit-mask-image:
-          radial-gradient(
-            ellipse 54% 52% at center,
-            black 55%,
-            transparent 100%
-          );
+        position: relative;
+        z-index: 1;
+        width: 90vw;
+        max-width: 1600px;
+        height: auto;
+        display: block;
+        /* Feathered edges blending into the dark background */
+        mask-image: radial-gradient(ellipse 52% 55% at center, black 60%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 52% 55% at center, black 60%, transparent 100%);
+        animation: fadeIn 1.2s ease-out;
       }
-    }
 
-    @media (max-aspect-ratio: 1/1) {
-      .hero-image {
-        width: 100vw;
+      /* Subtle vignette overlay */
+      .vignette {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: radial-gradient(ellipse at center, transparent 50%, rgba(5, 5, 3, 0.4) 100%);
       }
-    }
-  </style>
-</head>
-<body>
-  <div class="scene">
-    <img
-      class="hero-image"
-      src="/assets/hero.jpeg"
-      alt="King Kaiser"
-      draggable="false"
-    />
-  </div>
-  <div class="vignette"></div>
-  <div class="particles" id="particles"></div>
 
-  <script>
-    // Spawn floating particles for atmosphere
-    (function () {
-      var container = document.getElementById('particles');
-      for (var i = 0; i < 20; i++) {
-        var p = document.createElement('div');
-        p.className = 'particle';
-        p.style.left = Math.random() * 100 + '%';
-        p.style.animationDuration = 8 + Math.random() * 12 + 's';
-        p.style.animationDelay = Math.random() * 10 + 's';
-        p.style.width = p.style.height = 1 + Math.random() * 2 + 'px';
-        container.appendChild(p);
+      /* Atmospheric particles */
+      .particles {
+        position: fixed;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        overflow: hidden;
       }
-    })();
-  </script>
 
-  <!-- Umami Analytics -->
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="PLACEHOLDER"></script>
-</body>
+      .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: rgba(220, 180, 120, 0.3);
+        border-radius: 50%;
+        animation: drift linear infinite;
+      }
+
+      @keyframes drift {
+        0% {
+          transform: translateY(100vh) translateX(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) translateX(40px);
+          opacity: 0;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(1.02);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Mobile adjustments */
+      @media (max-width: 768px) {
+        .hero-image {
+          width: 98vw;
+          mask-image: radial-gradient(ellipse 54% 52% at center, black 55%, transparent 100%);
+          -webkit-mask-image: radial-gradient(ellipse 54% 52% at center, black 55%, transparent 100%);
+        }
+      }
+
+      @media (max-aspect-ratio: 1/1) {
+        .hero-image {
+          width: 100vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene">
+      <img class="hero-image" src="/assets/hero.jpeg" alt="King Kaiser" draggable="false" />
+    </div>
+    <div class="vignette"></div>
+    <div class="particles" id="particles"></div>
+
+    <script>
+      // Spawn floating particles for atmosphere
+      (function () {
+        var container = document.getElementById("particles");
+        for (var i = 0; i < 20; i++) {
+          var p = document.createElement("div");
+          p.className = "particle";
+          p.style.left = Math.random() * 100 + "%";
+          p.style.animationDuration = 8 + Math.random() * 12 + "s";
+          p.style.animationDelay = Math.random() * 10 + "s";
+          p.style.width = p.style.height = 1 + Math.random() * 2 + "px";
+          container.appendChild(p);
+        }
+      })();
+    </script>
+
+    <!-- Umami Analytics -->
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="5290cca0-16a8-450a-800e-04f4a60a2bce"></script>
+  </body>
 </html>
